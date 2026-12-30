@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Что случилось с вашим VPN?</h1>
+    <p>Выберите, что видите на экране. Покажем, с чего начать.</p>
+    <ul class="signs">
+      {%- assign g = site.site | append: "guides/ru/ne-rabotaet/" %}
+      <li><a href="{{ g }}">Подключён, а сайты не грузятся</a></li>
+      <li><a href="{{ g }}">Дома работает, на улице нет</a></li>
+      <li><a href="{{ site.site }}guides/ru/bank-i-prilozheniya/">Банк не пускает</a></li>
+      <li><a href="{{ g }}">Список в приложении пустой</a></li>
+      <li><a href="{{ site.site }}">Ещё не подключал</a></li>
+    </ul>
+  </div>
+  {% include take.html %}
+</div></section>
+<section class="wrap list">
+  <h2>Свежее</h2>
+  {%- for post in site.posts %}
+  <article{% if forloop.first %} class="lead"{% endif %}>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    <p>{{ post.description | escape }}</p>
+    {% include date.html d=post.date %}
+  </article>
+  {%- endfor %}
+</section>

@@ -1,3 +1,16 @@
-title: Бесплатный VPN – инструкции
+title: VPN без лишних слов
+description: Разбираем по шагам, как подключить бесплатный VPN, почему он отваливается и что проверить, когда сайты не открываются.
 theme: minima
 lang: ru
+url: https://aviamastersgh.github.io
+baseurl: /vpn-articles
+site: https://aviamastersgh.github.io/vpn-free-russia/
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+defaults:
+  - scope: {path: ""}
+    values:
+      image: https://aviamastersgh.github.io/vpn-free-russia/assets/og.png
+exclude: [README.md]

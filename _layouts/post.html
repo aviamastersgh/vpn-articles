@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<div class="wrap read">
+  <article>
+    <a class="back" href="{{ "/" | relative_url }}">Все статьи</a>
+    <h1>{{ page.title | escape }}</h1>
+    {%- assign words = content | strip_html | number_of_words %}
+    <p class="meta">{% include date.html d=page.date %}<span>{{ words | divided_by: 160 | plus: 1 }} мин чтения</span></p>
+    <div class="text">{{ content }}</div>
+  </article>
+  <div class="side">{% include take.html %}</div>
+</div>
+{%- assign more = site.posts | where_exp: "p", "p.url != page.url" %}
+{%- if more.size > 0 %}
+<section class="wrap list more">
+  <h2>Читайте дальше</h2>
+  {%- for post in more limit:3 %}
+  <article><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | escape }}</p></article>
+  {%- endfor %}
+</section>
+{%- endif %}

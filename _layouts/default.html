@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2457F5">
+{% seo %}
+<link rel="icon" href="{{ site.site }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ site.site }}assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ site.site }}assets/fonts/onest-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ "/assets/blog.css" | relative_url }}">
+{% feed_meta %}
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="{{ "/" | relative_url }}"><img src="{{ site.site }}assets/favicon.svg" width="30" height="30" alt="">{{ site.title }}</a>
+  <a class="out" href="https://github.com/aviamastersgh/vpn-free-russia">GitHub</a>
+</div></header>
+<main>{{ content }}</main>
+<footer><div class="wrap">
+  <a href="{{ site.site }}">Сайт проекта</a>
+  <a href="{{ site.site }}guides/">Инструкции по приложениям</a>
+  <a href="{{ site.site }}privacy/">Конфиденциальность</a>
+  <a href="{{ "/feed.xml" | relative_url }}">RSS</a>
+</div></footer>
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-copy]"); if (!b) return;
+  var old = b.textContent, box = document.querySelector(b.dataset.copy);
+  var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = old; }, 2000); };
+  var pick = function () { var r = document.createRange(); r.selectNodeContents(box); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done("Адрес выделен"); };
+  if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "articles-copy", title: "copy", event: true });
+  if (navigator.clipboard) navigator.clipboard.writeText(box.textContent.trim()).then(function () { done("Скопировано"); }, pick); else pick();
+});
+</script>
+<script data-goatcounter="https://free-vpn-configs-for-russia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
