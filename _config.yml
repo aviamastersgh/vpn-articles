@@ -13,4 +13,4 @@ defaults:
   - scope: {path: ""}
     values:
       image: https://aviamastersgh.github.io/vpn-free-russia/assets/og.png
-exclude: [README.md]
+exclude: [README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, SUPPORT.md, LICENSE]
